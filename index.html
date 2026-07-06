@@ -277,8 +277,9 @@
     .f-copy { color: rgba(255,255,255,.2); font-size: .75rem; margin-top: 1.2rem; }
 
     /* ── MOBILE STICKY ── */
-    .mobile-sticky { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300; background: rgba(250,248,255,.97); backdrop-filter: blur(12px); border-top: 2px solid var(--bord); padding: .8rem 1.2rem; gap: .7rem; align-items: center; justify-content: center; }
-    .mobile-sticky .btn { flex: 1; justify-content: center; font-size: .85rem; padding: .8rem 1rem; }
+    .mobile-sticky { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300; background: rgba(250,248,255,.97); backdrop-filter: blur(12px); border-top: 2px solid var(--bord); padding: .65rem .9rem; gap: .7rem; align-items: center; justify-content: center; }
+    .mobile-sticky .btn { flex: 1; justify-content: center; font-size: .84rem; padding: .75rem .9rem; }
+    .mobile-call { flex: 0 0 48px !important; width: 48px; justify-content: center; }
 
     /* ── SCROLL TOP ── */
     .scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 46px; height: 46px; background: var(--p); color: #fff; border-radius: 50%; border: none; font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(124,92,191,.4); transition: opacity .3s, transform .15s; opacity: 0; pointer-events: none; z-index: 150; }
@@ -314,8 +315,15 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-photo-col { display: none; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 1.8rem; }
+      .hero-photo-col { display: flex; order: 2; }
+      .hero-photo-wrap { width: 210px; margin: 0 auto; }
+      .hero-photo { aspect-ratio: 1/1; border-radius: 50%; }
+      .hero-photo-bg { border-radius: 50%; }
+      .hero-badge.hb-rating { display: none; }
+      .hb-diag { font-size: .72rem; padding: .45rem .7rem; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap; }
+      .hero-actions, .hero-chips { justify-content: center; }
+      .hero-slogan { text-align: left; }
       .prob-grid { grid-template-columns: 1fr 1fr; }
       .steps-row { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
       .steps-row::before { display: none; }
@@ -325,8 +333,13 @@
       .about-photo { aspect-ratio: 3/2; }
       .sys-grid { grid-template-columns: 1fr 1fr; }
       .price-grid { grid-template-columns: 1fr 1fr; }
-      .free-card { grid-template-columns: 1fr; gap: 2rem; }
+      .free-card { grid-template-columns: 1fr; gap: 2rem; padding: 2.2rem 1.8rem; }
+      section { padding: 3.5rem 5vw; }
+      nav { height: 58px; padding: 0 4vw; }
       nav .nav-links { display: none; }
+      nav .nav-cta-tg { display: none; }
+      .nav-logo { font-size: .9rem; }
+      .nav-cta { font-size: .78rem; padding: .45rem .85rem; }
       .mobile-sticky { display: flex; }
       footer { padding-bottom: 5.5rem; }
       #final-cta { padding-bottom: 7rem; }
@@ -334,9 +347,48 @@
       .scroll-top { bottom: 5.5rem; }
     }
     @media (max-width: 600px) {
-      .prob-grid,.srv-grid,.sys-grid,.price-grid { grid-template-columns: 1fr; }
-      .wk-grid,.wp-grid { grid-template-columns: 1fr 1fr; }
+      .balloons-wrap, .stars-layer { display: none; }
+      section { padding: 3rem 5vw; }
+      #hero { min-height: auto; padding: 2.2rem 5vw 3rem; }
+      .hero-inner { padding: 2rem 0; }
+      .sec-intro { margin-bottom: 1.8rem; }
+      .prob-grid,.srv-grid,.wk-grid,.wp-grid,.sys-grid,.price-grid { grid-template-columns: 1fr; }
       h1 { font-size: 2rem; }
+      .hero-photo-wrap { width: 190px; }
+      .hero-actions { flex-direction: column; gap: .7rem; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-chips { justify-content: center; }
+      .hchip { font-size: .74rem; padding: .3rem .65rem; }
+      .hchip:nth-child(3) { display: none; }
+      .free-card { padding: 1.8rem 1.4rem; }
+      .doc-preview-block { flex-direction: column; align-items: flex-start; }
+      .doc-preview-thumb { width: 100%; max-width: 220px; }
+      .doc-preview-btn { width: 100%; justify-content: center; }
+      .wk-card, .wp-card { padding: 1.3rem; }
+      .wk-icon, .wp-icon { width: 54px; height: 54px; font-size: 1.5rem; }
+      .price-card .btn { width: 100%; justify-content: center; }
+      .final-btns { flex-direction: column; }
+      .final-btns .btn { width: 100%; justify-content: center; }
+      .final-contacts { flex-direction: column; gap: .7rem; }
+      .steps-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .step {
+        background: #fff;
+        border: 2px solid var(--bord);
+        border-radius: 16px;
+        padding: 1.2rem;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        column-gap: 1rem;
+        align-items: start;
+      }
+      .step-num { grid-row: span 3; margin: 0; }
+      .step-icon { margin-bottom: .2rem; }
+      .step h4 { font-size: .95rem; }
+      .step p { font-size: .82rem; }
     }
 
     /* ── BALLOONS & STARS ── */
@@ -414,68 +466,42 @@
     <li><a href="#price">Стоимость</a></li>
     <li><a href="#faq">Вопросы</a></li>
   </ul>
-  <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" class="nav-cta">📱 WhatsApp</a><a href="https://t.me/+79053774527" target="_blank" class="nav-cta nav-cta-tg">✈️ Telegram</a>
+  <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="nav-cta nav-cta-max">🟣 MAX</a><a href="https://t.me/+79053774527" target="_blank" class="nav-cta nav-cta-tg">✈️ Telegram</a>
 </nav>
 
 <!-- ════════ 1. HERO ════════ -->
 <section id="hero">
 <div class="balloons-wrap">
-  <div class="balloon" style="left:3%;bottom:10%;animation-duration:5.2s;animation-delay:0s;opacity:.8">
-    <svg width="56" height="86" viewBox="0 0 56 86" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="28" cy="28" rx="26" ry="28" fill="#C084FC" opacity="0.85"/>
-  <ellipse cx="20" cy="14" rx="5" ry="7" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="24,56 32,56 28,62" fill="#C084FC" opacity="0.7"/>
-  <line x1="28" y1="62" x2="24" y2="84" stroke="#9B59B6" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-  <div class="balloon" style="left:8%;bottom:20%;animation-duration:6.8s;animation-delay:1.1s;opacity:.7">
-    <svg width="44" height="74" viewBox="0 0 44 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#F472B6" opacity="0.85"/>
-  <ellipse cx="14" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="18,44 26,44 22,50" fill="#F472B6" opacity="0.7"/>
-  <line x1="22" y1="50" x2="18" y2="72" stroke="#E879A6" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-  <div class="balloon" style="left:92%;bottom:25%;animation-duration:5.9s;animation-delay:0.5s;opacity:.75">
-    <svg width="50" height="80" viewBox="0 0 50 80" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="25" cy="25" rx="23" ry="25" fill="#34C99A" opacity="0.85"/>
-  <ellipse cx="17" cy="12" rx="5" ry="6" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="21,50 29,50 25,56" fill="#34C99A" opacity="0.7"/>
-  <line x1="25" y1="56" x2="21" y2="78" stroke="#2AA87E" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-  <div class="balloon" style="left:88%;bottom:8%;animation-duration:7.1s;animation-delay:2s;opacity:.7">
-    <svg width="42" height="72" viewBox="0 0 42 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#F59E0B" opacity="0.85"/>
+  <div class="balloon" style="left:6%;bottom:12%;animation-duration:7.2s;animation-delay:0s;opacity:.35">
+    <svg width="40" height="66" viewBox="0 0 40 66" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#C084FC" opacity="0.7"/>
   <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="17,42 25,42 21,48" fill="#F59E0B" opacity="0.7"/>
-  <line x1="21" y1="48" x2="17" y2="70" stroke="#D97706" stroke-width="1.2" opacity="0.6"/>
+  <polygon points="16,40 24,40 20,45" fill="#C084FC" opacity="0.6"/>
+  <line x1="20" y1="45" x2="17" y2="64" stroke="#9B59B6" stroke-width="1.1" opacity="0.5"/>
 </svg>
   </div>
-  <div class="balloon" style="left:50%;bottom:5%;animation-duration:6.3s;animation-delay:1.5s;opacity:.65">
-    <svg width="38" height="68" viewBox="0 0 38 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="19" cy="19" rx="17" ry="19" fill="#7C5CBF" opacity="0.85"/>
-  <ellipse cx="11" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="15,38 23,38 19,44" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="19" y1="44" x2="15" y2="66" stroke="#5B3FA0" stroke-width="1.2" opacity="0.6"/>
+  <div class="balloon" style="left:90%;bottom:22%;animation-duration:8.1s;animation-delay:1.2s;opacity:.3">
+    <svg width="36" height="60" viewBox="0 0 36 60" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="18" cy="18" rx="16" ry="18" fill="#34C99A" opacity="0.7"/>
+  <ellipse cx="12" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
+  <polygon points="14,36 22,36 18,41" fill="#34C99A" opacity="0.6"/>
+  <line x1="18" y1="41" x2="15" y2="58" stroke="#2AA87E" stroke-width="1.1" opacity="0.5"/>
 </svg>
   </div>
-  <div class="balloon" style="left:75%;bottom:15%;animation-duration:5.5s;animation-delay:0.8s;opacity:.7">
-    <svg width="46" height="76" viewBox="0 0 46 76" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="23" cy="23" rx="21" ry="23" fill="#FB923C" opacity="0.85"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="19,46 27,46 23,52" fill="#FB923C" opacity="0.7"/>
-  <line x1="23" y1="52" x2="19" y2="74" stroke="#EA7C2B" stroke-width="1.2" opacity="0.6"/>
+  <div class="balloon" style="left:50%;bottom:6%;animation-duration:6.6s;animation-delay:0.6s;opacity:.28">
+    <svg width="32" height="54" viewBox="0 0 32 54" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="16" cy="16" rx="14" ry="16" fill="#F59E0B" opacity="0.7"/>
+  <ellipse cx="10" cy="8" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
+  <polygon points="12,32 20,32 16,37" fill="#F59E0B" opacity="0.6"/>
+  <line x1="16" y1="37" x2="13" y2="52" stroke="#D97706" stroke-width="1.1" opacity="0.5"/>
 </svg>
   </div>
-</div><div class="stars-layer"><span class="deco-star" style="left:15%;top:15%;font-size:1.1rem;animation-duration:3.2s;animation-delay:0.3s;color:#C084FC;">✦</span>
-<span class="deco-star" style="left:85%;top:12%;font-size:0.8rem;animation-duration:4.1s;animation-delay:1.2s;color:#F472B6;">✧</span>
-<span class="deco-star" style="left:25%;top:70%;font-size:0.9rem;animation-duration:3.8s;animation-delay:0.7s;color:#34C99A;">★</span>
-<span class="deco-star" style="left:78%;top:65%;font-size:1.0rem;animation-duration:5.0s;animation-delay:0.2s;color:#F59E0B;">✦</span>
-<span class="deco-star" style="left:55%;top:20%;font-size:0.7rem;animation-duration:3.5s;animation-delay:1.8s;color:#7C5CBF;">✧</span>
-<span class="deco-star" style="left:40%;top:80%;font-size:0.8rem;animation-duration:4.4s;animation-delay:0.9s;color:#FB923C;">✦</span>
-<span class="deco-star" style="left:90%;top:40%;font-size:1.2rem;animation-duration:3.9s;animation-delay:1.4s;color:#C084FC;">★</span>
-<span class="deco-star" style="left:10%;top:45%;font-size:0.7rem;animation-duration:5.2s;animation-delay:0.5s;color:#F472B6;">✧</span>
+</div>
+<div class="stars-layer">
+  <span class="deco-star" style="left:18%;top:14%;font-size:0.9rem;animation-duration:4.2s;animation-delay:0.3s;color:#C084FC;">✦</span>
+  <span class="deco-star" style="left:82%;top:16%;font-size:0.7rem;animation-duration:4.8s;animation-delay:1.1s;color:#F472B6;">✧</span>
+  <span class="deco-star" style="left:30%;top:72%;font-size:0.75rem;animation-duration:4.5s;animation-delay:0.7s;color:#34C99A;">★</span>
+  <span class="deco-star" style="left:70%;top:68%;font-size:0.85rem;animation-duration:5.0s;animation-delay:0.2s;color:#F59E0B;">✦</span>
 </div>
   <div class="hero-blob hb1"></div>
   <div class="hero-blob hb2"></div>
@@ -488,7 +514,7 @@
         <p>💜 Каждый ребёнок способен говорить, читать и учиться с удовольствием!<br>Мы рядом, чтобы раскрыть его возможности.</p>
       </div>
       <div class="hero-actions">
-        <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" class="btn btn-wa">📱 WhatsApp</a>
+        <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-max">🟣 MAX</a>
         <a href="https://t.me/+79053774527" target="_blank" class="btn btn-tg">✈️ Telegram</a>
       </div>
       <a href="#services" class="hero-link">Посмотреть услуги ↓</a>
@@ -516,27 +542,7 @@
 </section>
 
 <!-- ════════ 2. PROBLEMS ════════ -->
-<section id="problems"><div class="balloons-wrap"><div class="balloon" style="left:2%;bottom:5%;animation-duration:5.8s;animation-delay:0.2s;opacity:0.65"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#C084FC" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#C084FC" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#C084FC" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:96%;bottom:10%;animation-duration:6.5s;animation-delay:1.0s;opacity:0.6"><svg width="38" height="66" viewBox="0 0 38 66" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="19" cy="19" rx="17" ry="19" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="12" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="15,38 23,38 19,43" fill="#F472B6" opacity="0.7"/>
-  <line x1="19" y1="43" x2="16" y2="64" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:50%;bottom:2%;animation-duration:7.0s;animation-delay:0.5s;opacity:0.55"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#34C99A" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div><div class="stars-layer"><span class="deco-star" style="left:5%;top:20%;font-size:0.8rem;animation-duration:4.0s;animation-delay:0.4s;color:#C084FC;">✦</span>
-<span class="deco-star" style="left:95%;top:30%;font-size:0.9rem;animation-duration:3.6s;animation-delay:1.0s;color:#F472B6;">✧</span>
-<span class="deco-star" style="left:50%;top:5%;font-size:1.0rem;animation-duration:5.1s;animation-delay:0.2s;color:#34C99A;">★</span>
-<span class="deco-star" style="left:20%;top:90%;font-size:0.7rem;animation-duration:4.3s;animation-delay:1.5s;color:#F59E0B;">✦</span>
-<span class="deco-star" style="left:80%;top:85%;font-size:0.8rem;animation-duration:3.3s;animation-delay:0.8s;color:#7C5CBF;">✧</span>
-</div>
+<section id="problems">
   <div class="inner">
     <p class="sec-eye">Узнали своего ребёнка?</p>
     <h2>Когда стоит обратиться к логопеду</h2>
@@ -550,7 +556,7 @@
       <div class="prob-card"><div class="prob-icon pi6">🎒</div><h3>Скоро в школу</h3><p>Есть тревога: готов ли ребёнок к обучению, вниманию, письму и чтению.</p></div>
     </div>
     <div class="prob-cta">
-      <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" class="btn btn-purple">📱 Понять, с чего начать</a>
+      <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-purple">📱 Понять, с чего начать</a>
     </div>
   </div>
 </section>
@@ -573,7 +579,7 @@
         <p class="free-note">* Бесплатная первичная диагностика проводится для новых учеников. При необходимости расширенная диагностика обсуждается отдельно.</p>
       </div>
       <div class="free-cta-col">
-        <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" class="btn btn-white">📱 WhatsApp</a>
+        <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-max">🟣 MAX</a>
         <a href="https://t.me/+79053774527" target="_blank" class="btn btn-white">✈️ Telegram</a>
         <span class="free-or">или</span>
         <a href="tel:+79053774527" class="free-tel">📞 8 905 377-45-27</a>
@@ -583,27 +589,7 @@
 </section>
 
 <!-- ════════ 4. HOW WE WORK ════════ -->
-<section id="how"><div class="balloons-wrap"><div class="balloon" style="left:3%;bottom:8%;animation-duration:6.2s;animation-delay:0.4s;opacity:0.65"><svg width="46" height="74" viewBox="0 0 46 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="23" cy="23" rx="21" ry="23" fill="#F59E0B" opacity="0.82"/>
-  <ellipse cx="16" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="19,46 27,46 23,51" fill="#F59E0B" opacity="0.7"/>
-  <line x1="23" y1="51" x2="20" y2="72" stroke="#F59E0B" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:94%;bottom:5%;animation-duration:5.5s;animation-delay:1.3s;opacity:0.6"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#7C5CBF" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#7C5CBF" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:48%;bottom:3%;animation-duration:6.8s;animation-delay:0.8s;opacity:0.55"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#FB923C" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#FB923C" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#FB923C" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:25%;bottom:10%;animation-duration:5.9s;animation-delay:1.7s;opacity:0.5"><svg width="36" height="64" viewBox="0 0 36 64" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="18" cy="18" rx="16" ry="18" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="11" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="14,36 22,36 18,41" fill="#F472B6" opacity="0.7"/>
-  <line x1="18" y1="41" x2="15" y2="62" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="how">
   <div class="inner">
     <p class="sec-eye">Как мы работаем</p>
     <h2>Понятный путь к результату</h2>
@@ -653,32 +639,7 @@
 </section>
 
 <!-- ════════ 5. SERVICES ════════ -->
-<section id="services"><div class="balloons-wrap"><div class="balloon" style="left:1%;bottom:6%;animation-duration:5.7s;animation-delay:0.3s;opacity:0.62"><svg width="48" height="76" viewBox="0 0 48 76" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="24" cy="24" rx="22" ry="24" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="17" cy="12" rx="4" ry="6" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="20,48 28,48 24,53" fill="#34C99A" opacity="0.7"/>
-  <line x1="24" y1="53" x2="21" y2="74" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:97%;bottom:8%;animation-duration:6.3s;animation-delay:1.1s;opacity:0.58"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#C084FC" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#C084FC" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#C084FC" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:50%;bottom:2%;animation-duration:7.1s;animation-delay:0.6s;opacity:0.52"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#F59E0B" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#F59E0B" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#F59E0B" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:75%;bottom:12%;animation-duration:5.4s;animation-delay:1.9s;opacity:0.55"><svg width="36" height="64" viewBox="0 0 36 64" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="18" cy="18" rx="16" ry="18" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="11" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="14,36 22,36 18,41" fill="#F472B6" opacity="0.7"/>
-  <line x1="18" y1="41" x2="15" y2="62" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div><div class="stars-layer"><span class="deco-star" style="left:3%;top:15%;font-size:0.9rem;animation-duration:3.7s;animation-delay:0.3s;color:#F472B6;">✦</span>
-<span class="deco-star" style="left:97%;top:25%;font-size:0.8rem;animation-duration:4.5s;animation-delay:1.1s;color:#34C99A;">✧</span>
-<span class="deco-star" style="left:50%;top:3%;font-size:1.1rem;animation-duration:5.0s;animation-delay:0.6s;color:#C084FC;">★</span>
-<span class="deco-star" style="left:15%;top:80%;font-size:0.7rem;animation-duration:3.9s;animation-delay:1.8s;color:#F59E0B;">✦</span>
-<span class="deco-star" style="left:85%;top:75%;font-size:0.9rem;animation-duration:4.2s;animation-delay:0.4s;color:#FB923C;">✧</span>
-</div>
+<section id="services">
   <div class="inner">
     <p class="sec-eye">Направления работы</p>
     <h2>Чем можем помочь ребёнку</h2>
@@ -689,35 +650,35 @@
         <h3>Постановка звуков</h3>
         <p>Помогаем поставить и закрепить правильное произношение: Р, Л, Ш, Ж, С, З и других звуков.</p>
         <p class="srv-fit">✓ Подходит, если ребёнок заменяет, пропускает или искажает звуки</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
       </div>
       <div class="srv-card sc-r">
         <div class="srv-icon">💬</div>
         <h3>Развитие речи</h3>
         <p>Развиваем словарный запас, связную речь, умение отвечать на вопросы, пересказывать и выражать мысли.</p>
         <p class="srv-fit">✓ Подходит, если трудно говорить развернуто или составлять рассказ</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
       </div>
       <div class="srv-card sc-m">
         <div class="srv-icon">📖</div>
         <h3>Чтение без стресса</h3>
         <p>Помогаем читать увереннее, понимать текст, не бояться ошибок и постепенно улучшать технику чтения.</p>
         <p class="srv-fit">✓ Подходит, если ребёнок читает медленно или не понимает прочитанное</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
       </div>
       <div class="srv-card sc-s">
         <div class="srv-icon">🎒</div>
         <h3>Подготовка к школе</h3>
         <p>Развиваем речь, внимание, память, мышление, усидчивость и базовые учебные навыки.</p>
         <p class="srv-fit">✓ Подходит, если ребёнок скоро идёт в школу</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
       </div>
       <div class="srv-card sc-p">
         <div class="srv-icon">⚡</div>
         <h3>Скорочтение</h3>
         <p>Техника чтения, внимание, память, понимание текста и уверенность в обучении.</p>
         <p class="srv-fit">✓ Подходит, если нужно читать быстрее, внимательнее и спокойнее</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Записаться →</a></div>
       </div>
       <div class="srv-card sc-hot">
         <div class="srv-badge">⭐ Интенсив</div>
@@ -725,39 +686,14 @@
         <h3>Интенсив «Речь, чтение и уверенность»</h3>
         <p>Регулярные занятия, домашняя поддержка, дневник успехов и промежуточный отчёт родителю.</p>
         <p class="srv-fit">✓ Для семей, которым важны регулярность, контроль и быстрый прогресс</p>
-        <div class="srv-cta"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%D0%B1%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B5." target="_blank" class="btn btn-sm btn-white">Узнать подробнее →</a></div>
+        <div class="srv-cta"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-white">Узнать подробнее →</a></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ════════ 6. WHY KIDS ════════ -->
-<section id="why-kids"><div class="balloons-wrap"><div class="balloon" style="left:2%;bottom:5%;animation-duration:6.0s;animation-delay:0.5s;opacity:0.65"><svg width="46" height="74" viewBox="0 0 46 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="23" cy="23" rx="21" ry="23" fill="#7C5CBF" opacity="0.82"/>
-  <ellipse cx="16" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="19,46 27,46 23,51" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="23" y1="51" x2="20" y2="72" stroke="#7C5CBF" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:95%;bottom:7%;animation-duration:5.8s;animation-delay:1.2s;opacity:0.6"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#34C99A" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:45%;bottom:3%;animation-duration:6.7s;animation-delay:0.9s;opacity:0.55"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#FB923C" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#FB923C" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#FB923C" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:20%;bottom:10%;animation-duration:6.4s;animation-delay:1.6s;opacity:0.5"><svg width="38" height="66" viewBox="0 0 38 66" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="19" cy="19" rx="17" ry="19" fill="#C084FC" opacity="0.82"/>
-  <ellipse cx="12" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="15,38 23,38 19,43" fill="#C084FC" opacity="0.7"/>
-  <line x1="19" y1="43" x2="16" y2="64" stroke="#C084FC" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div><div class="stars-layer"><span class="deco-star" style="left:5%;top:10%;font-size:1.0rem;animation-duration:4.1s;animation-delay:0.5s;color:#C084FC;">✦</span>
-<span class="deco-star" style="left:92%;top:15%;font-size:0.9rem;animation-duration:3.5s;animation-delay:1.2s;color:#F472B6;">★</span>
-<span class="deco-star" style="left:48%;top:5%;font-size:0.8rem;animation-duration:5.2s;animation-delay:0.3s;color:#34C99A;">✧</span>
-<span class="deco-star" style="left:10%;top:88%;font-size:0.7rem;animation-duration:4.8s;animation-delay:1.6s;color:#F59E0B;">✦</span>
-<span class="deco-star" style="left:90%;top:85%;font-size:1.0rem;animation-duration:3.8s;animation-delay:0.7s;color:#7C5CBF;">✧</span>
-</div>
+<section id="why-kids">
   <div class="inner">
     <p class="sec-eye">Почему детям нравится</p>
     <h2>Ребёнку важно не бояться ошибок</h2>
@@ -772,22 +708,7 @@
 </section>
 
 <!-- ════════ 7. WHY PARENTS ════════ -->
-<section id="why-parents"><div class="balloons-wrap"><div class="balloon" style="left:3%;bottom:6%;animation-duration:5.9s;animation-delay:0.4s;opacity:0.62"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#F472B6" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:95%;bottom:9%;animation-duration:6.6s;animation-delay:1.0s;opacity:0.58"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#F59E0B" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#F59E0B" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#F59E0B" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:52%;bottom:2%;animation-duration:7.2s;animation-delay:0.7s;opacity:0.53"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#7C5CBF" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#7C5CBF" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="why-parents">
   <div class="inner">
     <p class="sec-eye">Почему родителям спокойно</p>
     <h2>Родитель понимает, что происходит и зачем</h2>
@@ -802,11 +723,7 @@
 </section>
 
 <!-- ════════ 8. ABOUT ════════ -->
-<section id="about"><div class="stars-layer"><span class="deco-star" style="left:2%;top:20%;font-size:0.9rem;animation-duration:4.2s;animation-delay:0.4s;color:#C084FC;">✦</span>
-<span class="deco-star" style="left:98%;top:35%;font-size:0.8rem;animation-duration:3.6s;animation-delay:1.3s;color:#F472B6;">✧</span>
-<span class="deco-star" style="left:50%;top:3%;font-size:1.0rem;animation-duration:5.0s;animation-delay:0.7s;color:#34C99A;">★</span>
-<span class="deco-star" style="left:8%;top:75%;font-size:0.7rem;animation-duration:4.5s;animation-delay:1.9s;color:#F59E0B;">✦</span>
-</div>
+<section id="about">
   <div class="inner">
     <div class="about-grid">
       <div class="about-photo-wrap">
@@ -879,27 +796,7 @@
 </section>
 
 <!-- ════════ 9. SYSTEM ════════ -->
-<section id="system"><div class="balloons-wrap"><div class="balloon" style="left:2%;bottom:7%;animation-duration:6.1s;animation-delay:0.3s;opacity:0.62"><svg width="46" height="74" viewBox="0 0 46 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="23" cy="23" rx="21" ry="23" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="16" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="19,46 27,46 23,51" fill="#34C99A" opacity="0.7"/>
-  <line x1="23" y1="51" x2="20" y2="72" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:96%;bottom:5%;animation-duration:5.7s;animation-delay:1.4s;opacity:0.58"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#C084FC" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#C084FC" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#C084FC" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:50%;bottom:3%;animation-duration:6.9s;animation-delay:0.8s;opacity:0.53"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#F472B6" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:70%;bottom:10%;animation-duration:6.3s;animation-delay:1.8s;opacity:0.5"><svg width="36" height="64" viewBox="0 0 36 64" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="18" cy="18" rx="16" ry="18" fill="#FB923C" opacity="0.82"/>
-  <ellipse cx="11" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="14,36 22,36 18,41" fill="#FB923C" opacity="0.7"/>
-  <line x1="18" y1="41" x2="15" y2="62" stroke="#FB923C" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="system">
   <div class="inner">
     <p class="sec-eye">Система сопровождения</p>
     <h2>У ребёнка есть маршрут, а у родителя — понимание</h2>
@@ -962,22 +859,7 @@
 </section>
 
 <!-- ════════ 10. REVIEWS ════════ -->
-<section id="reviews"><div class="balloons-wrap"><div class="balloon" style="left:3%;bottom:5%;animation-duration:5.8s;animation-delay:0.5s;opacity:0.6"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#F59E0B" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#F59E0B" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#F59E0B" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:94%;bottom:8%;animation-duration:6.4s;animation-delay:1.1s;opacity:0.55"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#7C5CBF" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#7C5CBF" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:48%;bottom:2%;animation-duration:7.0s;animation-delay:0.7s;opacity:0.5"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#34C99A" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="reviews">
   <div class="inner">
     <p class="sec-eye sec-center">Отзывы</p>
     <h2 class="sec-center">Что говорят родители</h2>
@@ -995,22 +877,7 @@
 </section>
 
 <!-- ════════ 11. PRICE ════════ -->
-<section id="price"><div class="balloons-wrap"><div class="balloon" style="left:2%;bottom:6%;animation-duration:6.2s;animation-delay:0.3s;opacity:0.6"><svg width="46" height="74" viewBox="0 0 46 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="23" cy="23" rx="21" ry="23" fill="#C084FC" opacity="0.82"/>
-  <ellipse cx="16" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="19,46 27,46 23,51" fill="#C084FC" opacity="0.7"/>
-  <line x1="23" y1="51" x2="20" y2="72" stroke="#C084FC" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:96%;bottom:4%;animation-duration:5.6s;animation-delay:1.2s;opacity:0.55"><svg width="38" height="66" viewBox="0 0 38 66" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="19" cy="19" rx="17" ry="19" fill="#F472B6" opacity="0.82"/>
-  <ellipse cx="12" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="15,38 23,38 19,43" fill="#F472B6" opacity="0.7"/>
-  <line x1="19" y1="43" x2="16" y2="64" stroke="#F472B6" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:50%;bottom:2%;animation-duration:6.8s;animation-delay:0.9s;opacity:0.52"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#FB923C" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#FB923C" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#FB923C" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="price">
   <div class="inner">
     <p class="sec-eye">Стоимость занятий</p>
     <h2>Форматы и цены</h2>
@@ -1020,25 +887,25 @@
         <div class="price-label">Первый шаг</div>
         <div class="price-val" style="color:var(--rose)">Бесплатно</div>
         <p>Первичная мини-диагностика для новых учеников. Краткая оценка речи, чтения и готовности к занятиям.</p>
-        <div style="margin-top:1rem"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-sm btn-purple">Записаться →</a></div>
+        <div style="margin-top:1rem"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-purple">Записаться →</a></div>
       </div>
       <div class="price-card">
         <div class="price-label">Расширенная диагностика</div>
         <div class="price-val">от 600 ₽</div>
         <p>Подробная оценка речи, чтения, внимания и рекомендаций для родителя.</p>
-        <div style="margin-top:1rem"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%20%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B5." target="_blank" class="btn btn-sm btn-ghost">Узнать →</a></div>
+        <div style="margin-top:1rem"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Узнать →</a></div>
       </div>
       <div class="price-card">
         <div class="price-label">Индивидуальное занятие</div>
         <div class="price-val">от 900 ₽</div>
         <p>Работа по индивидуальному плану: звуки, речь, чтение, подготовка к школе.</p>
-        <div style="margin-top:1rem"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B9." target="_blank" class="btn btn-sm btn-ghost">Узнать →</a></div>
+        <div style="margin-top:1rem"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-ghost">Узнать →</a></div>
       </div>
       <div class="price-card featured2">
         <div class="price-label">Интенсив</div>
         <div class="price-val">Уточняется</div>
         <p>Регулярные занятия, домашняя поддержка, дневник успехов и промежуточный отчёт. Стоимость — после диагностики.</p>
-        <div style="margin-top:1rem"><a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%D0%B1%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B5." target="_blank" class="btn btn-sm btn-white">Узнать подробнее →</a></div>
+        <div style="margin-top:1rem"><a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-sm btn-white">Узнать подробнее →</a></div>
       </div>
     </div>
     <div class="price-note">💜 Мы не навязываем лишние занятия — сначала разбираемся, что действительно нужно ребёнку.</div>
@@ -1046,22 +913,7 @@
 </section>
 
 <!-- ════════ 12. FAQ ════════ -->
-<section id="faq"><div class="balloons-wrap"><div class="balloon" style="left:2%;bottom:5%;animation-duration:5.9s;animation-delay:0.4s;opacity:0.6"><svg width="44" height="72" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#34C99A" opacity="0.82"/>
-  <ellipse cx="15" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="18,44 26,44 22,49" fill="#34C99A" opacity="0.7"/>
-  <line x1="22" y1="49" x2="19" y2="70" stroke="#34C99A" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:95%;bottom:7%;animation-duration:6.5s;animation-delay:1.3s;opacity:0.55"><svg width="40" height="68" viewBox="0 0 40 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#F59E0B" opacity="0.82"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="16,40 24,40 20,45" fill="#F59E0B" opacity="0.7"/>
-  <line x1="20" y1="45" x2="17" y2="66" stroke="#F59E0B" stroke-width="1.2" opacity="0.5"/>
-</svg></div><div class="balloon" style="left:50%;bottom:2%;animation-duration:7.1s;animation-delay:0.6s;opacity:0.5"><svg width="42" height="70" viewBox="0 0 42 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#7C5CBF" opacity="0.82"/>
-  <ellipse cx="14" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.38)"/>
-  <polygon points="17,42 25,42 21,47" fill="#7C5CBF" opacity="0.7"/>
-  <line x1="21" y1="47" x2="18" y2="68" stroke="#7C5CBF" stroke-width="1.2" opacity="0.5"/>
-</svg></div></div>
+<section id="faq">
   <div class="inner">
     <p class="sec-eye">Частые вопросы</p>
     <h2>Вопросы родителей</h2>
@@ -1093,69 +945,41 @@
 <!-- ════════ 13. FINAL CTA ════════ -->
 <section id="final-cta">
 <div class="balloons-wrap">
-  <div class="balloon" style="left:5%;bottom:0%;animation-duration:5.5s;animation-delay:0s;opacity:.7">
-    <svg width="48" height="78" viewBox="0 0 48 78" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="24" cy="24" rx="22" ry="24" fill="#ffffff" opacity="0.85"/>
-  <ellipse cx="16" cy="12" rx="4" ry="6" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="20,48 28,48 24,54" fill="#ffffff" opacity="0.7"/>
-  <line x1="24" y1="54" x2="20" y2="76" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" opacity="0.6"/>
+  <div class="balloon" style="left:8%;bottom:4%;animation-duration:7.5s;animation-delay:0s;opacity:.3">
+    <svg width="36" height="60" viewBox="0 0 36 60" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="18" cy="18" rx="16" ry="18" fill="#ffffff" opacity="0.7"/>
+  <ellipse cx="12" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
+  <polygon points="14,36 22,36 18,41" fill="#ffffff" opacity="0.6"/>
+  <line x1="18" y1="41" x2="15" y2="58" stroke="rgba(255,255,255,0.4)" stroke-width="1.1" opacity="0.5"/>
 </svg>
   </div>
-  <div class="balloon" style="left:92%;bottom:5%;animation-duration:6.2s;animation-delay:1s;opacity:.65">
-    <svg width="42" height="72" viewBox="0 0 42 72" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="21" cy="21" rx="19" ry="21" fill="#EDD9FF" opacity="0.85"/>
-  <ellipse cx="13" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="17,42 25,42 21,48" fill="#EDD9FF" opacity="0.7"/>
-  <line x1="21" y1="48" x2="17" y2="70" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" opacity="0.6"/>
+  <div class="balloon" style="left:88%;bottom:10%;animation-duration:8.0s;animation-delay:1s;opacity:.3">
+    <svg width="32" height="54" viewBox="0 0 32 54" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="16" cy="16" rx="14" ry="16" fill="#EDD9FF" opacity="0.7"/>
+  <ellipse cx="10" cy="8" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
+  <polygon points="12,32 20,32 16,37" fill="#EDD9FF" opacity="0.6"/>
+  <line x1="16" y1="37" x2="13" y2="52" stroke="rgba(255,255,255,0.4)" stroke-width="1.1" opacity="0.5"/>
 </svg>
   </div>
-  <div class="balloon" style="left:50%;bottom:0%;animation-duration:7.0s;animation-delay:0.6s;opacity:.6">
-    <svg width="38" height="68" viewBox="0 0 38 68" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="19" cy="19" rx="17" ry="19" fill="#FDE8F3" opacity="0.85"/>
-  <ellipse cx="11" cy="9" rx="3" ry="4" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="15,38 23,38 19,44" fill="#FDE8F3" opacity="0.7"/>
-  <line x1="19" y1="44" x2="15" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-  <div class="balloon" style="left:25%;bottom:3%;animation-duration:5.8s;animation-delay:1.8s;opacity:.65">
-    <svg width="44" height="74" viewBox="0 0 44 74" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="22" cy="22" rx="20" ry="22" fill="#E6FAF4" opacity="0.85"/>
-  <ellipse cx="14" cy="11" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="18,44 26,44 22,50" fill="#E6FAF4" opacity="0.7"/>
-  <line x1="22" y1="50" x2="18" y2="72" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-  <div class="balloon" style="left:75%;bottom:8%;animation-duration:6.5s;animation-delay:0.3s;opacity:.6">
-    <svg width="40" height="70" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="20" cy="20" rx="18" ry="20" fill="#FEF3C7" opacity="0.85"/>
-  <ellipse cx="12" cy="10" rx="4" ry="5" fill="rgba(255,255,255,0.35)"/>
-  <polygon points="16,40 24,40 20,46" fill="#FEF3C7" opacity="0.7"/>
-  <line x1="20" y1="46" x2="16" y2="68" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" opacity="0.6"/>
-</svg>
-  </div>
-</div><div class="stars-layer"><span class="deco-star" style="left:8%;top:12%;font-size:1.1rem;animation-duration:3.5s;animation-delay:0.4s;color:rgba(255,255,255,0.7);">✦</span>
-<span class="deco-star" style="left:90%;top:18%;font-size:0.9rem;animation-duration:4.2s;animation-delay:1.0s;color:rgba(255,255,255,0.6);">✧</span>
-<span class="deco-star" style="left:50%;top:8%;font-size:1.2rem;animation-duration:5.0s;animation-delay:0.2s;color:rgba(255,255,255,0.7);">★</span>
-<span class="deco-star" style="left:20%;top:75%;font-size:0.8rem;animation-duration:3.8s;animation-delay:1.5s;color:rgba(255,255,255,0.6);">✦</span>
-<span class="deco-star" style="left:80%;top:70%;font-size:1.0rem;animation-duration:4.5s;animation-delay:0.7s;color:rgba(255,255,255,0.7);">✧</span>
-<span class="deco-star" style="left:35%;top:90%;font-size:0.7rem;animation-duration:3.3s;animation-delay:1.9s;color:rgba(255,255,255,0.6);">★</span>
-<span class="deco-star" style="left:65%;top:85%;font-size:0.9rem;animation-duration:4.8s;animation-delay:0.5s;color:rgba(255,255,255,0.7);">✦</span>
+</div>
+<div class="stars-layer">
+  <span class="deco-star" style="left:12%;top:14%;font-size:0.9rem;animation-duration:4.5s;animation-delay:0.4s;color:rgba(255,255,255,0.6);">✦</span>
+  <span class="deco-star" style="left:85%;top:20%;font-size:0.75rem;animation-duration:5.0s;animation-delay:1.0s;color:rgba(255,255,255,0.55);">✧</span>
+  <span class="deco-star" style="left:30%;top:82%;font-size:0.7rem;animation-duration:4.2s;animation-delay:0.6s;color:rgba(255,255,255,0.5);">★</span>
 </div>
   <div class="final-inner">
     <p class="sec-eye" style="color:#EDD9FF">Запись</p>
     <h2>Сделайте первый шаг к уверенной речи и спокойному обучению</h2>
     <p>Запишитесь на бесплатную первичную диагностику. Специалист посмотрит особенности ребёнка, объяснит ситуацию простыми словами и предложит понятный план.</p>
     <div class="final-btns">
-      <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F." target="_blank" class="btn btn-wa">📱 WhatsApp</a>
+      <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-max">🟣 MAX</a>
       <a href="https://t.me/+79053774527" target="_blank" class="btn btn-tg">✈️ Telegram</a>
       <a href="tel:+79053774527" class="btn btn-white">📞 Позвонить</a>
     </div>
     <div class="final-contacts">
       <span class="final-link">📞 <a href="tel:+79053774527">8 905 377-45-27</a></span>
-      <span class="final-link">💬 <a href="https://wa.me/79053774527" target="_blank">WhatsApp</a></span>
+      <span class="final-link">🟣 <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank">MAX</a></span>
       <span class="final-link">✈️ <a href="https://t.me/+79053774527" target="_blank">Telegram</a></span>
-      <span class="final-link" style="color:rgba(255,255,255,.75);">🟣 MAX: 8 905 377-45-27</span>
-
       <span class="final-link">⭐ <a href="https://2gis.ru/nabchelny/search/%D0%9B%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D0%B4/rubricId/10446/page/5/firm/70000001062800596/52.427395%2C55.756719/tab/reviews?m=52.404103%2C55.74154%2F11" target="_blank">2ГИС</a></span>
     </div>
   </div>
@@ -1178,8 +1002,8 @@
 
 <!-- MOBILE STICKY -->
 <div class="mobile-sticky">
-  <a href="https://wa.me/79053774527?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83." target="_blank" class="btn btn-wa">📱 Записаться на диагностику</a>
-  <a href="tel:+79053774527" class="btn btn-outline" style="flex:0;padding:.8rem 1rem;">📞</a>
+  <a href="https://max.ru/u/f9LHodD0cOItlS6XyIUSKV8KhnXFL7UXzmcRmOnOQLXgBtxRiDZzO96o_Xo" target="_blank" class="btn btn-max">🟣 Записаться</a>
+  <a href="tel:+79053774527" class="btn btn-outline mobile-call">📞</a>
 </div>
 
 <!-- SCROLL TOP -->
@@ -1196,70 +1020,6 @@
   window.addEventListener('scroll', () => {
     scrollBtn.classList.toggle('show', window.scrollY > 500);
   });
-</script>
-
-<script>
-(function() {
-  // Шарики
-  var balloons = ['🎈','🎀','🎊','🎁','🫧'];
-  var balloonColors = ['🔴','🟡','🟢','🔵','🟣','🩷','🧡'];
-  var balloonEmojis = ['🎈','🎈','🎈','🎀','🎊'];
-
-  function createBalloon() {
-    var el = document.createElement('span');
-    el.className = 'balloon';
-    var emoji = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
-    el.textContent = emoji;
-    el.style.left = (Math.random() * 95) + 'vw';
-    el.style.fontSize = (1.4 + Math.random() * 1.4) + 'rem';
-    var dur = 9 + Math.random() * 12;
-    el.style.animationDuration = dur + 's';
-    el.style.animationDelay = (Math.random() * 4) + 's';
-    // Случайный оттенок через filter
-    var hues = [0, 30, 60, 120, 200, 270, 320];
-    var h = hues[Math.floor(Math.random() * hues.length)];
-    el.style.filter = 'hue-rotate(' + h + 'deg) drop-shadow(0 2px 6px rgba(0,0,0,.15))';
-    document.body.appendChild(el);
-    setTimeout(function() { el.remove(); }, (dur + 5) * 1000);
-  }
-
-  // Звёздочки
-  var starSymbols = ['✨','⭐','🌟','💫','✦','✧','★','🌸','💜','💛','💗','🩵'];
-
-  function createStar() {
-    var el = document.createElement('span');
-    el.className = 'star-particle';
-    el.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
-    el.style.left  = (Math.random() * 96) + 'vw';
-    el.style.top   = (15 + Math.random() * 80) + 'vh';
-    el.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
-    var dur = 3 + Math.random() * 5;
-    el.style.animationDuration = dur + 's';
-    el.style.animationDelay   = (Math.random() * 2) + 's';
-    document.body.appendChild(el);
-    setTimeout(function() { el.remove(); }, (dur + 3) * 1000);
-  }
-
-  // Запуск
-  // Шарики появляются каждые ~4-7 сек
-  function spawnBalloon() {
-    createBalloon();
-    setTimeout(spawnBalloon, 3500 + Math.random() * 4000);
-  }
-  // Звёздочки появляются каждые ~1.5-3 сек
-  function spawnStar() {
-    createStar();
-    setTimeout(spawnStar, 1200 + Math.random() * 2000);
-  }
-
-  // Небольшая задержка перед стартом
-  setTimeout(spawnBalloon, 800);
-  setTimeout(spawnStar, 400);
-
-  // Первый залп: сразу несколько шариков и звёздочек
-  for (var i = 0; i < 4; i++) setTimeout(createBalloon, i * 600);
-  for (var j = 0; j < 8; j++) setTimeout(createStar, j * 300);
-})();
 </script>
 
 </body>
